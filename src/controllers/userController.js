@@ -2,9 +2,15 @@ import { ApiError } from "../utils/apiError.js";
 import { User } from "../models/userModel.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/apiResponse.js";
+import { validationResult } from "express-validator";
 
 //register user
 const registerUser = asyncHandler(async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    throw new ApiError(400, errors.array()[0].msg, errors.array());
+  }
+
   const { username, fullname, email, password } = req.body;
 
   const normalizedFullname = fullname?.trim();
@@ -97,6 +103,61 @@ const logoutUser = asyncHandler(async (req, res) => {
   }).status(200).json(new ApiResponse(200, null, "User logged out successfully"));
 });
 
+//change password for logged in user
+const changeCurrentPassword = asyncHandler(async (req, res) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    throw new ApiError(400, errors.array()[0].msg, errors.array());
+  }
+
+  const { oldPassword, newPassword } = req.body;
+  const user = await User.findById(req.user?._id).select("+password");
+
+  if (!user) {
+    throw new ApiError(404, "User not found");
+  }
+
+  const isPasswordValid = await user.isPasswordCorrect(oldPassword);
+
+  if (!isPasswordValid) {
+    throw new ApiError(401, "Old password is incorrect");
+  }
+
+  user.password = newPassword;
+  await user.save();
+
+  return res.status(200).json(new ApiResponse(200, {}, "Password changed successfully"));
+
+})
+
+//get current logged in user pass
+const getCurrentUser = asyncHandler(async (req, res) => {
+  return res.status(200).json(new ApiResponse(200, req.user, "Current user details"))
+})
+
+//update account details
+const updateAccountDetails = asyncHandler(async (req, res) => {
+  const { fullname, email } = req.body
+
+  if (!fullname || !email) {
+    throw new ApiError(401, "fullname and email are required")
+  }
+
+  const user = User.findByIdAndUpdate(
+    req.user?._id,
+    {
+      $set: {
+        fullname,
+        email: email
+      }
+    },
+    { new: true }
+  ).select("-password")
+
+  return res.status(200).json(new ApiResponse(200, user, "Account details updated successfully"))
+})
+
+
 //for admin only to fetch all users
 const getallUsers = asyncHandler(async (req, res) => {
   const users = await User.find().select("-password");
@@ -160,4 +221,4 @@ const updateUserStatus = asyncHandler(async (req, res) => {
 
 
 
-export { registerUser, loginUser, logoutUser, getallUsers, updateUserRole, updateUserStatus };
+export { registerUser, loginUser, logoutUser, getallUsers, updateUserRole, updateUserStatus, changeCurrentPassword, getCurrentUser, updateAccountDetails };
