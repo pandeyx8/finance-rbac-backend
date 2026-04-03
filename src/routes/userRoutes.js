@@ -7,7 +7,6 @@ import {
   updateUserRole,
   updateUserStatus,
   changeCurrentPassword,
-  getCurrentUser,
   updateAccountDetails
 } from "../controllers/userController.js";
 import { verifyJWT } from "../middleware/authMiddleware.js";
@@ -43,7 +42,6 @@ router.patch(
   ],
   changeCurrentPassword
 );
-router.get("/me", verifyJWT, getCurrentUser);
 router.patch(
   "/account",
   verifyJWT,

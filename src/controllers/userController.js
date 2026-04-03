@@ -128,34 +128,40 @@ const changeCurrentPassword = asyncHandler(async (req, res) => {
 
   return res.status(200).json(new ApiResponse(200, {}, "Password changed successfully"));
 
-})
-
-//get current logged in user pass
-const getCurrentUser = asyncHandler(async (req, res) => {
-  return res.status(200).json(new ApiResponse(200, req.user, "Current user details"))
-})
+});
 
 //update account details
 const updateAccountDetails = asyncHandler(async (req, res) => {
-  const { fullname, email } = req.body
-
-  if (!fullname || !email) {
-    throw new ApiError(401, "fullname and email are required")
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    throw new ApiError(400, errors.array()[0].msg, errors.array());
   }
 
-  const user = User.findByIdAndUpdate(
+  const { fullname, email } = req.body;
+  const normalizedFullname = fullname?.trim();
+  const normalizedEmail = email?.trim()?.toLowerCase();
+
+  if (!normalizedFullname || !normalizedEmail) {
+    throw new ApiError(400, "fullname and email are required");
+  }
+
+  const user = await User.findByIdAndUpdate(
     req.user?._id,
     {
       $set: {
-        fullname,
-        email: email
+        fullname: normalizedFullname,
+        email: normalizedEmail
       }
     },
     { new: true }
-  ).select("-password")
+  ).select("-password");
 
-  return res.status(200).json(new ApiResponse(200, user, "Account details updated successfully"))
-})
+  if (!user) {
+    throw new ApiError(404, "User not found");
+  }
+
+  return res.status(200).json(new ApiResponse(200, user, "Account details updated successfully"));
+});
 
 
 //for admin only to fetch all users
@@ -221,4 +227,4 @@ const updateUserStatus = asyncHandler(async (req, res) => {
 
 
 
-export { registerUser, loginUser, logoutUser, getallUsers, updateUserRole, updateUserStatus, changeCurrentPassword, getCurrentUser, updateAccountDetails };
+export { registerUser, loginUser, logoutUser, getallUsers, updateUserRole, updateUserStatus, changeCurrentPassword, updateAccountDetails };

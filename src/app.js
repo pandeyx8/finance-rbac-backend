@@ -22,9 +22,13 @@ app.use(cors( {
 
 //importing routes
 import userRouter from "./routes/userRoutes.js";
+import financeRouter from "./routes/financialRecordRoute.js";
+import dashboardRouter from "./routes/dashboardRoute.js";
 
 //using routes  
 app.use("/api/v1/auth", userRouter);
+app.use("/api/v1/finance", financeRouter);
+app.use("/api/v1/dashboard", dashboardRouter);
 
 app.get("/", (req, res) => {
   res.send("welcome to finance management system API");
