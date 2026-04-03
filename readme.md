@@ -1,21 +1,21 @@
 # Finance Data Processing and Access Control Backend
 
 ## Project Summary
-this project implements a finance backend with role-based access control for three roles: viewer, analyst, and admin.
+This project implements a finance backend with role-based access control for three roles: Viewer, Analyst, and Admin.
 
-technology stack:
-- node.js
-- express
-- mongodb (mongoose)
-- jwt authentication
+Technology stack:
+- Node.js
+- Express
+- MongoDB (Mongoose)
+- JWT authentication
 
 ## Implementation Scope
-the backend includes:
-- user registration, login, logout, and profile/password updates
-- user role and status management (admin only)
-- financial records create/read/update/delete with role restrictions
-- dashboard summary and insights endpoints
-- centralized error handling and request validation
+The backend includes:
+- User registration, login, logout, and profile/password updates.
+- User role and status management (Admin only).
+- Financial records create/read/update/delete with role restrictions.
+- Dashboard summary and insights endpoints.
+- Centralized error handling and request validation.
 
 ## Folder Structure
 ```
@@ -46,12 +46,12 @@ src/
 ```
 
 ## Setup and Run
-1. install dependencies:
+1. Install dependencies:
 ```bash
 npm install
 ```
-2. create a `.env` file in project root.
-3. run the server:
+2. Create a `.env` file in the project root.
+3. Run the server:
 ```bash
 npm run dev
 ```
@@ -66,30 +66,30 @@ CORS_ORIGIN=http://localhost:5173
 ```
 
 ## Authentication
-after login, send token in request headers:
+After login, send the token in request headers:
 
 `Authorization: Bearer <access_token>`
 
 ## Role Definitions
-1. viewer
-- can view own financial records (read-only)
-- can access basic dashboard summary
-- cannot modify any data
-- cannot access other users' data
-- cannot manage users
+1. Viewer
+- Can view own financial records (read-only).
+- Can access basic dashboard summary.
+- Cannot modify any data.
+- Cannot access other users' data.
+- Cannot manage users.
 
-2. analyst
-- can read their own financial records
-- can filter financial records
-- can view dashboard summary and dashboard insights
-- cannot create, update, or delete records
-- cannot manage users
+2. Analyst
+- Can read own financial records.
+- Can filter financial records.
+- Can view dashboard summary and dashboard insights.
+- Cannot create, update, or delete records.
+- Cannot manage users.
 
-3. admin
-- full access to financial record crud
-- can view records of any specific user
-- can manage users (role and status)
-- can access dashboard summary and insights for all users
+3. Admin
+- Full access to financial record CRUD.
+- Can view records of any specific user.
+- Can manage users (role and status).
+- Can access dashboard summary and insights for all users.
 
 ## Role-to-Route Access Matrix
 
@@ -148,32 +148,32 @@ Optional dashboard query params:
 - createdBy (user reference)
 
 ## Validation and Reliability
-- request validation uses express-validator
-- invalid requests return structured api errors
-- centralized error handler standardizes error responses
-- model constraints enforce key data rules (enums, required fields, numeric checks)
+- Request validation uses express-validator.
+- Invalid requests return structured API errors.
+- Centralized error handling standardizes error responses.
+- Model constraints enforce key data rules (enums, required fields, numeric checks).
 
 ## Response Format
-success and error responses follow a consistent format:
+Success and error responses follow a consistent format:
 - success
 - message
 - data
 - errors
 
 ## Assumptions and Tradeoffs
-1. jwt is used as stateless auth with bearer tokens.
-2. role checks are enforced at route level via middleware.
-3. ownership filtering for non-admin users is handled in controller logic.
-4. service layer is not separated into dedicated files in this version; logic is organized in controllers for a faster internship submission.
+1. JWT is used as stateless authentication with bearer tokens.
+2. Role checks are enforced at route level through middleware.
+3. Ownership filtering for non-admin users is handled in controller logic.
+4. Service logic is kept in controllers in this version for a faster internship submission.
 
 ## Data Access Rules
-- viewer and analyst can only access their own financial records.
-- admin can access records of all users.
-- ownership is enforced using the `createdBy` field in financial records.
+- Viewer and Analyst can only access their own financial records.
+- Admin can access records of all users.
+- Ownership is enforced using the `createdBy` field in financial records.
 
 ## Security Considerations
-- passwords are hashed using bcrypt before storage.
-- jwt tokens are used for stateless authentication.
-- role-based middleware restricts unauthorized access.
-- inactive users are blocked from protected operations.
-- ownership checks prevent users from accessing other users' data.
+- Passwords are hashed using bcrypt before storage.
+- JWT tokens are used for stateless authentication.
+- Role-based middleware restricts unauthorized access.
+- Inactive users are blocked from protected operations.
+- Ownership checks prevent users from accessing other users' data.
