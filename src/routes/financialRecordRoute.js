@@ -1,5 +1,5 @@
 import {
-  createFinancialRecord, getFinancialRecords, getRecordById, updateRecord, deleteRecord
+  createFinancialRecord, getFinancialRecords, getRecordById, getRecordsByUserId, updateRecord, deleteRecord
 } from "../controllers/financialRecordController.js";
 import { Router } from "express";
 import { verifyJWT } from "../middleware/authMiddleware.js";
@@ -24,6 +24,7 @@ router.post(
 );
 
 router.get("/records", verifyJWT, checkRole("viewer", "analyst", "admin"), getFinancialRecords);
+router.get("/records/user/:userId", verifyJWT, checkRole("admin"), getRecordsByUserId);
 router.get("/record/:id", verifyJWT, checkRole("viewer", "analyst", "admin"), getRecordById);
 router.put("/update/:id", verifyJWT, checkRole("admin"), updateRecord);
 router.delete("/delete/:id", verifyJWT, checkRole("admin"), deleteRecord);

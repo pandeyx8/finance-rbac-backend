@@ -22,8 +22,8 @@ app.use(cors( {
 
 //importing routes
 import userRouter from "./routes/userRoutes.js";
-import financeRouter from "./routes/financialRecordRoute.js";
-import dashboardRouter from "./routes/dashboardRoute.js";
+import financeRouter from "./routes/financialRecordRoutes.js";
+import dashboardRouter from "./routes/dashboardRoutes.js";
 
 //using routes  
 app.use("/api/v1/auth", userRouter);

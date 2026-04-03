@@ -4,9 +4,8 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/apiError.js";
 import { ApiResponse } from "../utils/apiResponse.js";
 
-const getDashboardSummary = asyncHandler(async (req, res) => {
-	const { startDate, endDate, trend = "monthly", userId } = req.query;
-
+const buildMatch = (req) => {
+	const { startDate, endDate, userId } = req.query;
 	const match = {};
 
 	if (startDate || endDate) {
@@ -15,11 +14,10 @@ const getDashboardSummary = asyncHandler(async (req, res) => {
 		if (endDate) match.date.$lte = new Date(endDate);
 	}
 
-	// Admin can inspect any user via query userId, others only their own data
 	if (req.user.role === "admin") {
 		if (userId) {
 			if (!mongoose.Types.ObjectId.isValid(userId)) {
-				throw new ApiError(400, "Invalid user id for dashboard filter");
+				throw new ApiError(400, "invalid user id for dashboard filter");
 			}
 			match.createdBy = new mongoose.Types.ObjectId(userId);
 		}
@@ -27,6 +25,10 @@ const getDashboardSummary = asyncHandler(async (req, res) => {
 		match.createdBy = new mongoose.Types.ObjectId(req.user._id);
 	}
 
+	return match;
+};
+
+const getTotals = async (match) => {
 	const totals = await FinancialRecord.aggregate([
 		{ $match: match },
 		{
@@ -37,8 +39,33 @@ const getDashboardSummary = asyncHandler(async (req, res) => {
 		}
 	]);
 
-	const totalIncome = totals.find((t) => t._id === "income")?.total || 0;
-	const totalExpense = totals.find((t) => t._id === "expense")?.total || 0;
+	const income = totals.find((t) => t._id === "income")?.total || 0;
+	const expense = totals.find((t) => t._id === "expense")?.total || 0;
+
+	return {
+		income,
+		expense,
+		netBalance: income - expense
+	};
+};
+
+const getDashboardSummary = asyncHandler(async (req, res) => {
+	const match = buildMatch(req);
+	const totals = await getTotals(match);
+
+	return res.status(200).json(
+		new ApiResponse(
+			200,
+			{ totals },
+			"dashboard summary fetched successfully"
+		)
+	);
+});
+
+const getDashboardInsights = asyncHandler(async (req, res) => {
+	const { trend = "monthly" } = req.query;
+	const match = buildMatch(req);
+	const totals = await getTotals(match);
 
 	const categoryBreakdown = await FinancialRecord.aggregate([
 		{ $match: match },
@@ -76,19 +103,15 @@ const getDashboardSummary = asyncHandler(async (req, res) => {
 		new ApiResponse(
 			200,
 			{
-				totals: {
-					income: totalIncome,
-					expense: totalExpense,
-					netBalance: totalIncome - totalExpense
-				},
+				totals,
 				categoryBreakdown,
 				recentActivity,
 				trend,
 				trendData
 			},
-			"Dashboard summary fetched successfully"
+			"dashboard insights fetched successfully"
 		)
 	);
 });
 
-export { getDashboardSummary };
+export { getDashboardSummary, getDashboardInsights };
