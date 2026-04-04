@@ -4,14 +4,35 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/apiError.js";
 import { ApiResponse } from "../utils/apiResponse.js";
 
+const getDateFilter = (startDate, endDate) => {
+	const dateFilter = {};
+
+	if (startDate) {
+		const start = new Date(startDate);
+		if (Number.isNaN(start.getTime())) {
+			throw new ApiError(400, "invalid startDate");
+		}
+		dateFilter.$gte = start;
+	}
+
+	if (endDate) {
+		const end = new Date(endDate);
+		if (Number.isNaN(end.getTime())) {
+			throw new ApiError(400, "invalid endDate");
+		}
+		dateFilter.$lte = end;
+	}
+
+	return Object.keys(dateFilter).length ? dateFilter : null;
+};
+
 const buildMatch = (req) => {
 	const { startDate, endDate, userId } = req.query;
 	const match = {};
 
-	if (startDate || endDate) {
-		match.date = {};
-		if (startDate) match.date.$gte = new Date(startDate);
-		if (endDate) match.date.$lte = new Date(endDate);
+	const dateFilter = getDateFilter(startDate, endDate);
+	if (dateFilter) {
+		match.date = dateFilter;
 	}
 
 	if (req.user.role === "admin") {
@@ -22,6 +43,9 @@ const buildMatch = (req) => {
 			match.createdBy = new mongoose.Types.ObjectId(userId);
 		}
 	} else {
+		if (userId) {
+			throw new ApiError(403, "only admin can filter dashboard by userId");
+		}
 		match.createdBy = new mongoose.Types.ObjectId(req.user._id);
 	}
 
@@ -64,6 +88,10 @@ const getDashboardSummary = asyncHandler(async (req, res) => {
 
 const getDashboardInsights = asyncHandler(async (req, res) => {
 	const { trend = "monthly" } = req.query;
+	if (!["monthly", "weekly"].includes(trend)) {
+		throw new ApiError(400, "trend must be either monthly or weekly");
+	}
+
 	const match = buildMatch(req);
 	const totals = await getTotals(match);
 

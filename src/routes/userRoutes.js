@@ -43,7 +43,7 @@ router.patch(
   changeCurrentPassword
 );
 router.patch(
-  "/account",
+  "/account/update",
   verifyJWT,
   [
     body("fullname").notEmpty().withMessage("Fullname is required"),

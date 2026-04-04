@@ -32,4 +32,4 @@ const financialRecordSchema = new mongoose.Schema({
   }
 }, { timestamps: true })
 
-export default mongoose.model("FinancialRecord", financialRecordSchema)
+export default mongoose.model("FinancialRecord", financialRecordSchema);

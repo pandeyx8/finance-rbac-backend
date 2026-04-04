@@ -37,7 +37,7 @@ src/
     finRecordModel.js
   routes/
     userRoutes.js
-    financialRecordRoutes.js
+    financialRecordRoute.js
     dashboardRoutes.js
   utils/
     apiError.js
@@ -69,6 +69,12 @@ CORS_ORIGIN=http://localhost:5173
 After login, send the token in request headers:
 
 `Authorization: Bearer <access_token>`
+
+Token resolution order in middleware:
+- Authorization header (preferred)
+- accessToken cookie (fallback)
+
+This prevents stale cookies from overriding an explicit Bearer token during API testing.
 
 ## Role Definitions
 1. Viewer
@@ -129,6 +135,16 @@ Optional dashboard query params:
 - `trend=monthly|weekly`
 - `userId` (admin usage)
 
+Dashboard RBAC data scope:
+- Viewer: own records only (summary)
+- Analyst: own records only (summary + insights)
+- Admin: all users by default, or one specific user with `userId`
+
+Dashboard validation behavior:
+- `startDate` and `endDate` must be valid dates.
+- `trend` only accepts `monthly` or `weekly`.
+- non-admin users get `403` if they pass `userId`.
+
 ## Data Model Summary
 
 ### User
@@ -152,6 +168,7 @@ Optional dashboard query params:
 - Invalid requests return structured API errors.
 - Centralized error handling standardizes error responses.
 - Model constraints enforce key data rules (enums, required fields, numeric checks).
+- Verified manual RBAC testing through Postman.
 
 ## Response Format
 Success and error responses follow a consistent format:

@@ -22,13 +22,25 @@ app.use(cors( {
 
 //importing routes
 import userRouter from "./routes/userRoutes.js";
-import financeRouter from "./routes/financialRecordRoutes.js";
+import financeRouter from "./routes/financialRecordRoute.js";
 import dashboardRouter from "./routes/dashboardRoutes.js";
 
-//using routes  
+//using routes
 app.use("/api/v1/auth", userRouter);
 app.use("/api/v1/finance", financeRouter);
 app.use("/api/v1/dashboard", dashboardRouter);
+
+app.get("/api/v1", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "finance api v1 is running",
+    data: {
+      auth: "/api/v1/auth",
+      finance: "/api/v1/finance",
+      dashboard: "/api/v1/dashboard"
+    }
+  });
+});
 
 app.get("/", (req, res) => {
   res.send("welcome to finance management system API");

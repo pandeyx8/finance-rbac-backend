@@ -104,7 +104,7 @@ const getRecordById = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, record, "Financial record retrieved successfully"))
 })
 
-//admin: get all records for a specific user id
+//admin, get all records for a specific user id
 const getRecordsByUserId = asyncHandler(async (req, res) => {
   const { userId } = req.params;
 
