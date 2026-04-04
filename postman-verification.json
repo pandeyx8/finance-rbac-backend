@@ -1,0 +1,470 @@
+{
+  "info": {
+    "_postman_id": "5d54e4f0-692e-4a88-9614-70cf277bab50",
+    "name": "finance-rbac",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52313256",
+    "_collection_link": "https://go.postman.co/collection/52313256-5d54e4f0-692e-4a88-9614-70cf277bab50?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "USER",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"naruto\",\r\n  \"password\": \"naruto123\",\r\n  \"email\": \"naruto@gmail.com\",\r\n  \"fullname\": \"Naruto Uzumaki\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/register",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login-admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"priyanshu\",\r\n    \"password\": \"priyan123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/login",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"rahul01\",\r\n    \"password\": \"rahul123\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/logout",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get all user",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWQwOGVhMjdjN2ZmNTAzYzhkMzQ3OGQiLCJ1c2VybmFtZSI6ImtodXNoaSIsImVtYWlsIjoia2h1c2hpMTIzQGdtYWlsLmNvbSIsImZ1bGxuYW1lIjoiS2h1c2hpIFNpbmdoIiwiaWF0IjoxNzc1Mjc4NTI3LCJleHAiOjE3NzUzNjQ5Mjd9.d65fY3fn7JCDt4fSdrJE8IE6kJgAuh_S-x71EVbs8So\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "edit role",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNmMmVhZWFmNDAzYWVhMGI2YjlkMWEiLCJ1c2VybmFtZSI6InByaXlhbnNodSIsImVtYWlsIjoicHJpeWFuMTIzQGdtYWlsLmNvbSIsImZ1bGxuYW1lIjoiTml0aW4gUGFuZGV5IiwiaWF0IjoxNzc1MjgwMzc4LCJleHAiOjE3NzUzNjY3Nzh9.e3dkqOgIM8idcOQ3kB0qWAZUj4TJxRSIGlJ-60aj4CU\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"role\" : \"viewer\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/:userId/role",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                ":userId",
+                "role"
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "69d08ea27c7ff503c8d3478d"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "edit status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNjEzZjlhNzBiODlkNWNmZWVjODMiLCJ1c2VybmFtZSI6InBhbmRleXhkIiwiZW1haWwiOiJoeHBhbmRleSIsImZ1bGxuYW1lIjoiTml0aW4gUGFuZGV5IiwiaWF0IjoxNzc1MTMzOTQ3LCJleHAiOjE3NzUyMjAzNDd9.TP711NsZk6PVu5bqSwVuw7q1wNgr5S7Zq_4g01UEPjI\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\" : \"inactive\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/:userId/status",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                ":userId",
+                "status"
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "69ce594712b856652cb5f311"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "change pass",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNmMmVhZWFmNDAzYWVhMGI2YjlkMWEiLCJ1c2VybmFtZSI6InByaXlhbnNodSIsImVtYWlsIjoicHJpeWFuMTIzQGdtYWlsLmNvbSIsImZ1bGxuYW1lIjoiTml0aW4gUGFuZGV5IiwiaWF0IjoxNzc1MjgyNDgzLCJleHAiOjE3NzUzNjg4ODN9.I3R42NOfxt0e5quSad56d3aZzOHIXKV6WqlPLCgKZLQ\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"oldPassword\": \"priyan123\",\r\n    \"newPassword\": \"n123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/password",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login-analyst",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"rishabh\",\r\n    \"password\": \"rish123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/login",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "finance record",
+      "item": [
+        {
+          "name": "creating the record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNmMmVhZWFmNDAzYWVhMGI2YjlkMWEiLCJ1c2VybmFtZSI6InByaXlhbnNodSIsImVtYWlsIjoicHJpeWFuMTIzQGdtYWlsLmNvbSIsImZ1bGxuYW1lIjoiTml0aW4gUGFuZGV5IiwiaWF0IjoxNzc1MTk3NzkyLCJleHAiOjE3NzUyODQxOTJ9.KHaevTEdBr3-zFzuuRutIWBxvhjwEz3JPwkddsQ70yo\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"amount\" : \"50000\",\r\n    \"type\" : \"income\",\r\n    \"date\" : \"2026-04-03\",\r\n    \"note\" : \"\",\r\n    \"category\": \"salary\",\r\n    \"createdBy\" : \"69cf2eccaf403aea0b6b9d1e\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURLs}}/finance/create",
+              "host": [
+                "{{baseURLs}}"
+              ],
+              "path": [
+                "finance",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get records",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer  \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNmMmVhZWFmNDAzYWVhMGI2YjlkMWEiLCJ1c2VybmFtZSI6InByaXlhbnNodSIsImVtYWlsIjoicHJpeWFuMTIzQGdtYWlsLmNvbSIsImZ1bGxuYW1lIjoiTml0aW4gUGFuZGV5IiwiaWF0IjoxNzc1MjgwMjMzLCJleHAiOjE3NzUzNjY2MzN9.6O0bffdk6cqrXVbnqDC3YWslbUavgK82-qXXHHu1ri4\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURLs}}/finance/records?type=income&category=salary&sortBy=date&sortOrder=desc",
+              "host": [
+                "{{baseURLs}}"
+              ],
+              "path": [
+                "finance",
+                "records"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "income"
+                },
+                {
+                  "key": "category",
+                  "value": "salary"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "date"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update data",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNmMmVhZWFmNDAzYWVhMGI2YjlkMWEiLCJ1c2VybmFtZSI6InByaXlhbnNodSIsImVtYWlsIjoicHJpeWFuMTIzQGdtYWlsLmNvbSIsImZ1bGxuYW1lIjoiTml0aW4gUGFuZGV5IiwiaWF0IjoxNzc1MTk2MDU2LCJleHAiOjE3NzUyODI0NTZ9.QiJ4pEaqhHO63oP07YPsodZvh5lRRat2poQXYBhFK0g\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"amount\" : \"12000\",\r\n    \"type\" : \"income\",\r\n    \"date\" : \"2026-05-03\",\r\n    \"note\" : \"\",\r\n    \"category\": \"salary\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURLs}}/finance/update/:id",
+              "host": [
+                "{{baseURLs}}"
+              ],
+              "path": [
+                "finance",
+                "update",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "69cf5377d87834fb13ae5ed7"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete reord",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNmMmVhZWFmNDAzYWVhMGI2YjlkMWEiLCJ1c2VybmFtZSI6InByaXlhbnNodSIsImVtYWlsIjoicHJpeWFuMTIzQGdtYWlsLmNvbSIsImZ1bGxuYW1lIjoiTml0aW4gUGFuZGV5IiwiaWF0IjoxNzc1MTk2NDE1LCJleHAiOjE3NzUyODI4MTV9.nKJkZggxuACyTtpcdI1vCmG3PVsMCqgQISYlno97UOk\"",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseURLs}}/finance/record/:id",
+              "host": [
+                "{{baseURLs}}"
+              ],
+              "path": [
+                "finance",
+                "record",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "69cf2ef8af403aea0b6b9d22"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "item": [
+        {
+          "name": "getsummary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNmMmVjY2FmNDAzYWVhMGI2YjlkMWUiLCJ1c2VybmFtZSI6InJpc2hhYmgiLCJlbWFpbCI6InJpc2gxMjNAZ21haWwuY29tIiwiZnVsbG5hbWUiOiJSaXNoYWJoIFZlcm1hIiwiaWF0IjoxNzc1MTk3NTIyLCJleHAiOjE3NzUyODM5MjJ9._ghyQdwNC-fPuft8LCHp-GcYGeX2-O4HrmVB27znH4w\"",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseURLs}}/dashboard/summary?userId=69cf2eccaf403aea0b6b9d1e",
+              "host": [
+                "{{baseURLs}}"
+              ],
+              "path": [
+                "dashboard",
+                "summary"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "69cf2eccaf403aea0b6b9d1e"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
